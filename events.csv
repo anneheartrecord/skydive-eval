@@ -1,0 +1,8 @@
+trial,clip_second,event,sun,detail
+1,14,stage_input,,100 in the jump field
+1,43,speed_check,9900,1x shown in the speed menu
+1,60,start,9900,Floor 100 visible
+1,68,defense,9250,Shooter and torchwood visible on the top lane
+1,398,wave_warning,775,Red wave warning with the progress marker at the last flag
+1,684,waiting,50,Trophy not visible yet
+1,685,trophy,50,Gold trophy on the right

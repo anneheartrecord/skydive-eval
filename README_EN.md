@@ -27,3 +27,9 @@ In [this browser edition of Plants vs. Zombies](https://game.moe.ms/), plants ke
 Use Python 3.11 or newer with no dependencies. Run `python3 score.py` after all three trials, or `python3 score.py /path/to/videos` to also check file hashes. Incomplete sets are rejected. Run `python3 -m unittest` for scoring tests.
 
 [OpenAI’s 17× figure](https://openai.com/index/meet-skydive/) compares visual response speed on the default tier with earlier computer use. This study does not test that claim.
+
+## Trial 1 video audit
+
+[Sampled observations](events.csv) use the exported clip clock. The jump field reads 100 at 00:14. The speed panel shows 1× at 00:43. Play starts at 01:00 and the trophy appears at 11:25. That gives about **10 minutes 25 seconds of play** within an 11 minute 45 second clip.
+
+The last wave warning is visible at 06:38. At 11:24 the trophy is still absent. A short timeout at the end of the progress bar would miss this clear. The video was recorded at 5 fps and sampled at whole seconds. The auto-collect field records the requested setting, without independent verification on every run. The trophy remained on screen for over five minutes. Autonomous restart remains unverified.
