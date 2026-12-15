@@ -4,7 +4,19 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![Language](https://img.shields.io/badge/language-Python_3.11%2B-3776AB)
 
-**Three-trial study in progress.** The first run reached the trophy on floor 100 with 50 sun left. Two runs remain unobserved.
+## Little War Game skirmish
+
+**Skydive lost to one Default CPU** on Ravaged as a guest on Mac on 2026-12-15. It mined gold, built a barracks, trained units and sent units out to scout. The first defeat dialog appeared at 07:28 on the game clock with 900 gold and zero population. This single browser RTS match cannot establish performance in Warcraft.
+
+The key 71 seconds run from [05:29](littlewargame/329.png) to [06:40](littlewargame/400.png) in the recording. Population fell from 29 to 13 while gold rose from 115 to 630. Blue units were inside the base by the second frame. Replacements failed to keep pace with losses. Without input logs we cannot isolate decisions, command execution or network effects, or measure model latency.
+
+The [defeat dialog](littlewargame/483.png) first appears at 08:03 in the video. The game clock keeps running afterward. The [event log](littlewargame/events.csv) tracks both clocks. AppleScript and System Events handled window focus and [prompt submission](littlewargame/prompt.txt). Skydive played without human takeover. Video alone cannot independently verify input provenance.
+
+The full capture includes the lobby and stays local along with the silent match clip `littlewargame-20261215.mp4` at 1280×814 and 5 fps for 08:16 or 2480 frames. The [SHA256 digest](littlewargame/SHA256SUMS) covers the match clip. The public evidence includes gameplay stills and observations. The scoring script below covers Plants vs. Zombies only.
+
+## Plants vs. Zombies and Gold Miner
+
+One recorded run earned the trophy on floor 100 with 50 sun left. The other two planned trials were not run.
 
 ## Why these games
 

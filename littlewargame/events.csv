@@ -1,0 +1,9 @@
+video_time,game_time,gold,population,capacity,observation
+00:00,00:00,50,7,10,Opening
+02:25,02:15,35,13,20,Barracks completed and training queued
+03:48,03:32,150,21,30,Two units away from base
+05:29,05:05,115,29,40,House completion message
+06:00,05:34,340,21,40,Population declining
+06:40,06:11,630,13,40,Blue units inside base
+07:22,06:50,900,1,20,One population remaining
+08:03,07:28,900,0,0,First visible Defeat dialog
