@@ -1,0 +1,7 @@
+*.ts
+*.mp4
+*.mov
+*.jpg
+*.log
+.DS_Store
+__pycache__/
