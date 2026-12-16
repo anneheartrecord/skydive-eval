@@ -4,6 +4,18 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![Language](https://img.shields.io/badge/language-Python_3.11%2B-3776AB)
 
+## Findings
+
+**Skydive cleared floor 100 of Plants vs. Zombies and lost to the default CPU in Little War Game.** In the tower game, a planted defense kept firing while Skydive worked on other lanes. In the RTS, gold accumulated as units fell. These two runs suggest trying tasks where earlier actions keep working while the agent decides what to do next.
+
+| Game | Outcome | Evidence |
+|---|---|---|
+| Plants vs. Zombies | Floor 100 cleared in about 10 min 25 s of play with 50 sun left | [Trophy](tower-100.png) · [Timeline](events.csv) |
+| Little War Game | Defeat at 07:28 on the game clock with 900 gold left | [Defeat](littlewargame/483.png) · [Timeline](littlewargame/events.csv) |
+| Gold Miner on 4399 | The player reported a failed first level | No recording or attempt count |
+
+[Download both gameplay recordings](https://github.com/anneheartrecord/skydive-eval/releases/tag/gameplay-20261215). Only one of three planned tower trials ran. Skydive stayed on the trophy screen for over five minutes. These observations establish neither a win rate nor input latency.
+
 ## Little War Game skirmish
 
 **Skydive lost to one Default CPU** on Ravaged as a guest on Mac on 2026-12-15. It mined gold, built a barracks, trained units and sent units out to scout. The first defeat dialog appeared at 07:28 on the game clock with 900 gold and zero population. This single browser RTS match cannot establish performance in Warcraft.
@@ -12,19 +24,19 @@ The key 71 seconds run from [05:29](littlewargame/329.png) to [06:40](littlewarg
 
 The [defeat dialog](littlewargame/483.png) first appears at 08:03 in the video. The game clock keeps running afterward. The [event log](littlewargame/events.csv) tracks both clocks. AppleScript and System Events handled window focus and [prompt submission](littlewargame/prompt.txt). Skydive played without human takeover. Video alone cannot independently verify input provenance.
 
-The full capture includes the lobby and stays local along with the silent match clip `littlewargame-20261215.mp4` at 1280×814 and 5 fps for 08:16 or 2480 frames. The [SHA256 digest](littlewargame/SHA256SUMS) covers the match clip. The public evidence includes gameplay stills and observations. The scoring script below covers Plants vs. Zombies only.
+The full capture includes the lobby and stays local. The release includes the silent match clip `littlewargame-20261215.mp4` at 1280×814 and 5 fps for 08:16 or 2480 frames. The [SHA256 digest](littlewargame/SHA256SUMS) covers the match clip. The public evidence includes gameplay stills and observations. The scoring script below covers Plants vs. Zombies only.
 
 ## Plants vs. Zombies and Gold Miner
 
 One recorded run earned the trophy on floor 100 with 50 sun left. The other two planned trials were not run.
 
-## Why these games
+### Timing
 
 In [Gold Miner](https://www.4399.com/flash/1602_2.htm) a single key releases the swinging claw. The operator reported that Skydive failed to clear the first level. No matching recording, trial count or input timestamps are available, so this is anecdotal context only.
 
 In [this browser edition of Plants vs. Zombies](https://game.moe.ms/), plants keep firing while the player reinforces other lanes. The tower allows a direct jump to floor 100. This contrast suggests a question about timing tolerance. Neither outcome measures latency in milliseconds.
 
-## Replication
+### Tower replication
 
 1. Open [Skydive on Mac](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac). Select 迷你游戏 → 常青之塔 and enter 100 in the jump field.
 
@@ -32,15 +44,15 @@ In [this browser edition of Plants vs. Zombies](https://game.moe.ms/), plants ke
 
 3. Record the game window. Count a trophy as a win and a defeat screen as a loss. Wait after the last flag. Track unresolved runs separately and exclude loading failures or incorrect levels. A window recording alone cannot identify who made each click.
 
-4. Save clips as `trial-1.mp4` through `trial-3.mp4`. The [table](results.csv) gives SHA256 hashes and clip lengths including setup and outcome holds. Recordings stay local. The MIT license covers original repository content only.
+4. Save clips as `trial-1.mp4` through `trial-3.mp4`. The [table](results.csv) gives SHA256 hashes and clip lengths including setup and outcome holds. Only the first trial is available. The MIT license covers original repository content only.
 
-## Verification
+### Tower scoring
 
 Use Python 3.11 or newer with no dependencies. Run `python3 score.py` after all three trials, or `python3 score.py /path/to/videos` to also check file hashes. Incomplete sets are rejected. Run `python3 -m unittest` for scoring tests.
 
 [OpenAI’s 17× figure](https://openai.com/index/meet-skydive/) compares visual response speed on the default tier with earlier computer use. This study does not test that claim.
 
-## Trial 1 video audit
+### Trial 1 video audit
 
 [Sampled observations](events.csv) use the exported clip clock. The jump field reads 100 at 00:14. The speed panel shows 1× at 00:43. Play starts at 01:00 and the trophy appears at 11:25. That gives about **10 minutes 25 seconds of play** within an 11 minute 45 second clip.
 
