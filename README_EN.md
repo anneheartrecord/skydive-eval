@@ -6,15 +6,33 @@
 
 ## Findings
 
-**Skydive cleared floor 100 of Plants vs. Zombies and lost to the default CPU in Little War Game.** In the tower game, a planted defense kept firing while Skydive worked on other lanes. In the RTS, gold accumulated as units fell. These two runs suggest trying tasks where earlier actions keep working while the agent decides what to do next.
+**Skydive cleared two consecutive levels of Gold Miner, cleared floor 100 of Plants vs. Zombies and lost a Little War Game skirmish.** A short timing window did not prevent every successful grab. Repeating that precision or managing several urgent tasks at once looks harder in these runs.
 
-| Game | Outcome | Evidence |
+| Game | Observed outcome | Evidence |
 |---|---|---|
+| 4399 Gold Miner | Two clears and two misses on level 1, one incomplete clip. Best run ended on level 3. | [Scores](goldminer/events.csv) · [Level 3](goldminer/level3.png) |
 | Plants vs. Zombies | Floor 100 cleared in about 10 min 25 s of play with 50 sun left | [Trophy](tower-100.png) · [Timeline](events.csv) |
 | Little War Game | Defeat at 07:28 on the game clock with 900 gold left | [Defeat](littlewargame/483.png) · [Timeline](littlewargame/events.csv) |
-| Gold Miner on 4399 | The player reported a failed first level | No recording or attempt count |
 
-[Download both gameplay recordings](https://github.com/anneheartrecord/skydive-eval/releases/tag/gameplay-20261215). Only one of three planned tower trials ran. Skydive stayed on the trophy screen for over five minutes. These observations establish neither a win rate nor input latency.
+[Download all seven gameplay clips](https://github.com/anneheartrecord/skydive-eval/releases/tag/gameplay-20261215). Only one of three planned tower trials ran. The trophy stayed on screen for over five minutes without a restart. These observations cannot establish a reliable win rate or absolute latency.
+
+## How Skydive works
+
+[OpenAI describes](https://openai.com/index/meet-skydive/) a rebuilt computer use system. Earlier versions requested desktop screenshots between actions. Skydive streams the desktop continuously, even during actions, and accepts streaming voice or typed instructions. With [Mac permissions](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac), it can click, type and annotate the screen. You can redirect it mid-task.
+
+OpenAI measured the time from seeing new information to clicking. Default and Fastest were 17× and 26× faster respectively than the same model in earlier ChatGPT computer use on Fast. That benchmark does not measure hook timing or the speed of an entire game.
+
+## Choosing tasks and games
+
+Try a task where the result of each step stays visible and an error can be corrected. Examples include changing chart layouts, teaching a tool by pointing to controls, or reproducing a UI bug up to the last reversible step.
+
+Turn-based cards, untimed puzzles and pausable strategy games are promising next tests. Rhythm games, precision platformers, competitive shooters and simultaneous battles across several fronts are poor bets for consistent unattended play. These are predictions. Only the three games above were tested.
+
+## 4399 Gold Miner
+
+The [Chinese edition](https://www.4399.com/flash/1602_2.htm) uses a swinging hook. Five desktop recordings correct the earlier account of a first-level failure. The first two attempts ended at 550 and 611 against a target of 650. In [clip 3](https://github.com/anneheartrecord/skydive-eval/releases/download/gameplay-20261215/gold-3.mp4), the counter reached 700 against 650 and 1461 against 1195. The last visible level 3 score was 1672 against 2010, short by 338. Clip 4 reached the shop with exactly 650. Clip 5 switched away mid-level and is excluded from settled outcomes.
+
+The original third recording shows the Skydive task overlay during play. The public [clips](goldminer/SHA256SUMS) show only the game at 10 fps, excluding unrelated desktop content. Scores are sampled before transitions. Prompts differed and the videos cannot attribute individual inputs.
 
 ## Little War Game skirmish
 
@@ -26,15 +44,9 @@ The [defeat dialog](littlewargame/483.png) first appears at 08:03 in the video. 
 
 The full capture includes the lobby and stays local. The release includes the silent match clip `littlewargame-20261215.mp4` at 1280×814 and 5 fps for 08:16 or 2480 frames. The [SHA256 digest](littlewargame/SHA256SUMS) covers the match clip. The public evidence includes gameplay stills and observations. The scoring script below covers Plants vs. Zombies only.
 
-## Plants vs. Zombies and Gold Miner
+## Plants vs. Zombies
 
-One recorded run earned the trophy on floor 100 with 50 sun left. The other two planned trials were not run.
-
-### Timing
-
-In [Gold Miner](https://www.4399.com/flash/1602_2.htm) a single key releases the swinging claw. The operator reported that Skydive failed to clear the first level. No matching recording, trial count or input timestamps are available, so this is anecdotal context only.
-
-In [this browser edition of Plants vs. Zombies](https://game.moe.ms/), plants keep firing while the player reinforces other lanes. The tower allows a direct jump to floor 100. This contrast suggests a question about timing tolerance. Neither outcome measures latency in milliseconds.
+[This browser edition](https://game.moe.ms/) lets plants keep firing while Skydive reinforces other lanes.
 
 ### Tower replication
 
@@ -49,8 +61,6 @@ In [this browser edition of Plants vs. Zombies](https://game.moe.ms/), plants ke
 ### Tower scoring
 
 Use Python 3.11 or newer with no dependencies. Run `python3 score.py` after all three trials, or `python3 score.py /path/to/videos` to also check file hashes. Incomplete sets are rejected. Run `python3 -m unittest` for scoring tests.
-
-[OpenAI’s 17× figure](https://openai.com/index/meet-skydive/) compares visual response speed on the default tier with earlier computer use. This study does not test that claim.
 
 ### Trial 1 video audit
 

@@ -1,0 +1,8 @@
+clip,clip_second,level,score_at_sample,target,outcome,observation
+gold-1.mp4,63,1,550,650,loss,Failure message follows
+gold-2.mp4,62,1,611,650,loss,Failure message follows
+gold-3.mp4,62,1,700,650,clear,Shop then level 2
+gold-3.mp4,133,2,1461,1195,clear,Shop then level 3
+gold-3.mp4,197,3,1672,2010,loss,Failure message at 198 seconds
+gold-4.mp4,67,1,650,650,clear,Shop follows
+gold-5.mp4,41,1,100,650,unresolved,23 seconds remain at sample
